@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Personal Finance Tracker</title>
+<meta name="description" content="Track income, expenses, budgets and spending patterns — all stored locally in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar (tablet/desktop) -->
+  <nav class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__brand">
+      <span class="sidebar__mark" aria-hidden="true">₹</span>
+      <span class="sidebar__name">Ledger</span>
+    </div>
+    <ul class="sidebar__list">
+      <li><button class="nav-link is-active" data-nav="dashboard" type="button">
+        <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="11" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="15" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Dashboard</span>
+      </button></li>
+      <li><button class="nav-link" data-nav="transactions" type="button">
+        <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v14M7 17l-3.5-3.5M7 17l3.5-3.5M17 21V7M17 7l3.5 3.5M17 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Transactions</span>
+      </button></li>
+      <li><button class="nav-link" data-nav="budget" type="button">
+        <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Budget</span>
+      </button></li>
+      <li><button class="nav-link" data-nav="reports" type="button">
+        <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Reports</span>
+      </button></li>
+    </ul>
+    <button class="sidebar__add" id="btn-add-desktop" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Add transaction
+    </button>
+  </nav>
+
+  <div class="app-main">
+    <header class="topbar">
+      <h1 class="topbar__title" id="page-title">Dashboard</h1>
+      <p class="topbar__date" id="page-date"></p>
+    </header>
+
+    <main id="main-content">
+
+      <!-- DASHBOARD -->
+      <section class="view" id="view-dashboard" data-view="dashboard">
+        <div class="balance-card">
+          <span class="balance-card__eyebrow">Current balance</span>
+          <p class="balance-card__amount" id="dash-balance">₹0</p>
+          <span class="balance-card__note" id="dash-balance-note">Income minus expenses, all-time</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card stat-card--income">
+            <span class="stat-card__label">Total income</span>
+            <p class="stat-card__value" id="dash-income">₹0</p>
+          </div>
+          <div class="stat-card stat-card--expense">
+            <span class="stat-card__label">Total expenses</span>
+            <p class="stat-card__value" id="dash-expense">₹0</p>
+          </div>
+          <div class="stat-card stat-card--savings">
+            <span class="stat-card__label">Savings this month</span>
+            <p class="stat-card__value" id="dash-savings">₹0</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2>This month's budget</h2>
+            <button class="link-btn" data-nav="budget" type="button">Manage</button>
+          </div>
+          <div id="dash-budget-summary"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2>Recent transactions</h2>
+            <button class="link-btn" data-nav="transactions" type="button">View all</button>
+          </div>
+          <ul class="tx-list" id="dash-recent-list"></ul>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="view" id="view-transactions" data-view="transactions" hidden>
+        <div class="filter-bar">
+          <select id="filter-type" class="input" aria-label="Filter by type">
+            <option value="all">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <select id="filter-category" class="input" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <input type="month" id="filter-month" class="input" aria-label="Filter by month">
+          <select id="filter-sort" class="input" aria-label="Sort by">
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="amount-desc">Amount: high to low</option>
+            <option value="amount-asc">Amount: low to high</option>
+          </select>
+          <button class="btn btn--primary filter-bar__add" id="btn-add-mobile" type="button">+ Add</button>
+        </div>
+
+        <ul class="tx-list tx-list--full" id="tx-full-list"></ul>
+        <p class="empty-state" id="tx-empty" hidden>No transactions match these filters yet.</p>
+      </section>
+
+      <!-- BUDGET -->
+      <section class="view" id="view-budget" data-view="budget" hidden>
+        <div class="panel">
+          <div class="panel__header"><h2>Monthly budget</h2></div>
+          <form id="budget-form" class="budget-form">
+            <label for="budget-input">Set your budget for this month</label>
+            <div class="budget-form__row">
+              <span class="budget-form__prefix">₹</span>
+              <input type="number" id="budget-input" class="input" min="0" step="1" placeholder="0" inputmode="numeric">
+              <button class="btn btn--primary" type="submit">Save</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" id="budget-progress-panel">
+          <div class="panel__header"><h2>Spending vs budget</h2></div>
+          <div id="budget-progress-content"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header"><h2>Spending by category</h2></div>
+          <ul class="category-breakdown" id="budget-category-list"></ul>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports" data-view="reports" hidden>
+        <div class="filter-bar">
+          <input type="month" id="report-month" class="input" aria-label="Select report month">
+        </div>
+
+        <div class="stat-grid stat-grid--reports">
+          <div class="stat-card stat-card--income">
+            <span class="stat-card__label">Income</span>
+            <p class="stat-card__value" id="report-income">₹0</p>
+          </div>
+          <div class="stat-card stat-card--expense">
+            <span class="stat-card__label">Expenses</span>
+            <p class="stat-card__value" id="report-expense">₹0</p>
+          </div>
+          <div class="stat-card stat-card--savings">
+            <span class="stat-card__label">Net</span>
+            <p class="stat-card__value" id="report-net">₹0</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header"><h2>Income vs expenses</h2></div>
+          <div class="compare-bar" id="report-compare-bar"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header"><h2>Category insights</h2></div>
+          <ul class="category-breakdown" id="report-category-list"></ul>
+          <p class="empty-state" id="report-empty" hidden>No transactions recorded for this month.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bottom nav (mobile) -->
+  <nav class="bottom-nav" aria-label="Primary mobile navigation">
+    <button class="bottom-nav__item is-active" data-nav="dashboard" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="11" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="15" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="bottom-nav__item" data-nav="transactions" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v14M7 17l-3.5-3.5M7 17l3.5-3.5M17 21V7M17 7l3.5 3.5M17 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Transactions</span>
+    </button>
+    <button class="bottom-nav__fab" id="btn-add-fab" type="button" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="bottom-nav__item" data-nav="budget" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Budget</span>
+    </button>
+    <button class="bottom-nav__item" data-nav="reports" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Reports</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Add/Edit Transaction Modal -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__header">
+      <h2 id="modal-title">Add transaction</h2>
+      <button class="modal__close" id="modal-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <form id="transaction-form" novalidate>
+      <input type="hidden" id="tx-id">
+
+      <div class="type-toggle" role="radiogroup" aria-label="Transaction type">
+        <button type="button" class="type-toggle__btn is-active" data-type="expense" role="radio" aria-checked="true">Expense</button>
+        <button type="button" class="type-toggle__btn" data-type="income" role="radio" aria-checked="false">Income</button>
+      </div>
+
+      <div class="field">
+        <label for="tx-amount">Amount</label>
+        <div class="budget-form__row">
+          <span class="budget-form__prefix">₹</span>
+          <input type="number" id="tx-amount" class="input" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal" required>
+        </div>
+        <p class="field__error" id="err-amount" hidden>Enter an amount greater than 0.</p>
+      </div>
+
+      <div class="field">
+        <label for="tx-category">Category</label>
+        <select id="tx-category" class="input" required></select>
+      </div>
+
+      <div class="field">
+        <label for="tx-date">Date</label>
+        <input type="date" id="tx-date" class="input" required>
+      </div>
+
+      <div class="field">
+        <label for="tx-note">Note <span class="field__optional">(optional)</span></label>
+        <input type="text" id="tx-note" class="input" placeholder="e.g. Groceries at the market" maxlength="80">
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="btn-delete-tx" hidden>Delete</button>
+        <button type="submit" class="btn btn--primary" id="btn-save-tx">Save transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

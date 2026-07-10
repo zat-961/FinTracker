@@ -1,0 +1,66 @@
+/* ==========================================================================
+   responsive.css — mobile-first breakpoints
+   Mobile:  320px – 767px  (base styles live in style.css / dashboard.css)
+   Tablet:  768px – 1023px
+   Desktop: 1024px and above
+   ========================================================================== */
+
+/* ---------------- Tablet: 768px and up ---------------- */
+@media (min-width: 768px) {
+  .sidebar { display: flex; }
+  .bottom-nav { display: none; }
+
+  .app-main { padding-bottom: var(--space-6); }
+
+  #main-content {
+    padding: 0 var(--space-6) var(--space-7);
+  }
+
+  .topbar { padding: var(--space-6) var(--space-6) var(--space-4); }
+
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(4, 1fr) auto;
+    align-items: center;
+  }
+  .filter-bar__add { grid-column: auto; }
+
+  .balance-card {
+    padding: var(--space-7) var(--space-6) calc(var(--space-7) + 10px);
+  }
+
+  .modal-backdrop { align-items: center; }
+  .modal { border-radius: var(--radius-lg); }
+
+  .tx-item__meta span + span::before { content: "·"; margin: 0 6px; }
+}
+
+/* ---------------- Desktop: 1024px and up ---------------- */
+@media (min-width: 1024px) {
+  :root { --sidebar-width: 260px; }
+
+  #main-content {
+    max-width: var(--content-max);
+    padding: 0 var(--space-7) var(--space-8);
+  }
+
+  .topbar { padding: var(--space-7) var(--space-7) var(--space-4); }
+
+  .stat-grid--reports { grid-template-columns: repeat(3, 1fr); }
+
+  .balance-card__amount { font-size: 3rem; }
+
+  .panel { padding: var(--space-5) var(--space-5) var(--space-6); }
+
+  .tx-item { padding: var(--space-4) var(--space-3); }
+}
+
+/* ---------------- Fine-grained: below 360px safety ---------------- */
+@media (max-width: 359px) {
+  .filter-bar { grid-template-columns: 1fr; }
+  .stat-card__value { font-size: 1.15rem; }
+}

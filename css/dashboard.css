@@ -1,0 +1,204 @@
+/* ==========================================================================
+   dashboard.css — component styles: cards, lists, budget bars, breakdowns
+   ========================================================================== */
+
+/* ---- Balance card (signature element: torn-receipt edge) ---- */
+.balance-card {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 92%,
+    96% 100%, 92% 92%, 88% 100%, 84% 92%, 80% 100%, 76% 92%, 72% 100%,
+    68% 92%, 64% 100%, 60% 92%, 56% 100%, 52% 92%, 48% 100%, 44% 92%,
+    40% 100%, 36% 92%, 32% 100%, 28% 92%, 24% 100%, 20% 92%, 16% 100%,
+    12% 92%, 8% 100%, 4% 92%, 0% 100%
+  );
+  padding-bottom: calc(var(--space-7) + 10px);
+}
+.balance-card__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+.balance-card__amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.1rem, 6vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.balance-card__note {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.85rem;
+}
+.balance-card--negative { background: var(--color-danger); }
+
+/* ---- Stat grid ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+.stat-card {
+  background: var(--color-paper-raised);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.stat-card__label {
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+.stat-card__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.stat-card--income .stat-card__value { color: var(--color-income); }
+.stat-card--expense .stat-card__value { color: var(--color-expense); }
+.stat-card--savings .stat-card__value { color: var(--color-primary); }
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.panel__header h2 { font-size: 1.05rem; }
+
+/* ---- Transaction list ---- */
+.tx-list { display: flex; flex-direction: column; }
+.tx-list--full { gap: var(--space-2); }
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.tx-list--full .tx-item {
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-raised);
+}
+.tx-item:last-child { border-bottom: 1px solid var(--color-border); }
+.tx-item:hover { background: var(--color-paper); }
+
+.tx-item__icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.tx-item--income .tx-item__icon { background: var(--color-income-soft); color: var(--color-income); }
+.tx-item--expense .tx-item__icon { background: var(--color-expense-soft); color: var(--color-expense); }
+
+.tx-item__body { flex: 1; min-width: 0; }
+.tx-item__category { font-weight: 600; font-size: 0.95rem; }
+.tx-item__meta { font-size: 0.8rem; color: var(--color-ink-faint); margin-top: 2px; }
+.tx-item__meta span + span::before { content: "·"; margin: 0 4px; }
+
+.tx-item__amount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tx-item--income .tx-item__amount { color: var(--color-income); }
+.tx-item--expense .tx-item__amount { color: var(--color-expense); }
+
+/* ---- Filter bar ---- */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.filter-bar__add { grid-column: 1 / -1; }
+
+/* ---- Budget form / progress ---- */
+.budget-form label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: var(--space-2); }
+.budget-form__row { display: flex; align-items: center; gap: var(--space-2); }
+.budget-form__prefix {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  padding: 0 var(--space-1);
+}
+.budget-form__row .input { flex: 1; }
+
+.budget-bar {
+  height: 14px;
+  background: var(--color-paper);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: var(--space-3) 0;
+}
+.budget-bar__fill {
+  height: 100%;
+  background: var(--color-income);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.budget-bar__fill.is-warning { background: var(--color-warning); }
+.budget-bar__fill.is-over { background: var(--color-danger); }
+
+.budget-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--color-ink-soft);
+}
+.budget-summary-row strong { color: var(--color-ink); font-family: var(--font-mono); }
+
+.budget-alert {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-top: var(--space-3);
+}
+.budget-alert--warning { background: var(--color-warning-soft); color: #7A4F14; }
+.budget-alert--over { background: var(--color-expense-soft); color: var(--color-danger); }
+
+/* ---- Category breakdown ---- */
+.category-breakdown { display: flex; flex-direction: column; gap: var(--space-3); }
+.category-row__top { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; }
+.category-row__name { font-weight: 600; }
+.category-row__amount { font-family: var(--font-mono); color: var(--color-ink-soft); }
+.category-row__bar { height: 8px; background: var(--color-paper); border-radius: 999px; overflow: hidden; }
+.category-row__bar-fill { height: 100%; background: var(--color-primary); border-radius: 999px; }
+
+/* ---- Compare bar (reports) ---- */
+.compare-bar { display: flex; flex-direction: column; gap: var(--space-3); }
+.compare-bar__row { display: flex; align-items: center; gap: var(--space-3); }
+.compare-bar__label { width: 72px; font-size: 0.85rem; font-weight: 600; flex-shrink: 0; }
+.compare-bar__track { flex: 1; height: 22px; background: var(--color-paper); border-radius: var(--radius-sm); overflow: hidden; }
+.compare-bar__fill { height: 100%; border-radius: var(--radius-sm); }
+.compare-bar__row--income .compare-bar__fill { background: var(--color-income); }
+.compare-bar__row--expense .compare-bar__fill { background: var(--color-expense); }
+.compare-bar__value { width: 96px; text-align: right; font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; flex-shrink: 0; }
